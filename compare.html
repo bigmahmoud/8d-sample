@@ -24,11 +24,14 @@
   .line{font-size:14px;line-height:1.65;color:#333;margin:0 0 6px;max-width:46ch}
   .cost{font-size:11px;letter-spacing:.12em;color:var(--muted);margin:0}
   .stage{position:relative;display:grid;place-items:center;min-height:46vh}
-  .stage canvas,.stage img{max-width:min(88vw,460px);width:100%;display:block}
+  .stage canvas,.stage img{width:100%;display:block}
   #c3d{aspect-ratio:1/1;height:auto}
   #a-img{max-width:min(80vw,420px);height:auto;display:block}
-  .curtains-canvas{position:absolute;inset:0;width:100%;height:100%}
-  .wrap{position:relative;width:100%;height:100%;display:grid;place-items:center}
+  .curtains-canvas{position:absolute;inset:0;width:100%;height:100%;background:#fff}
+  .wrap{position:relative;width:min(80vw,420px);aspect-ratio:1/1;margin:0 auto}
+  #wrap-a{width:min(80vw,420px);aspect-ratio:1/1}
+  #a-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  #c3d{width:100%;height:100%}
   .hint{font-size:11px;letter-spacing:.18em;color:var(--muted);text-align:center;margin-top:10px}
   .band{position:relative;overflow:hidden;height:56vh;border-radius:2px;display:grid;place-items:center}
   .band .ghost{position:absolute;font-weight:800;letter-spacing:-.04em;font-size:clamp(60px,18vw,180px);color:#f2f2f2;white-space:nowrap}
@@ -42,27 +45,12 @@
 <body>
 <header>
   <div class="brand">B!G — <b>8D</b> مقارنة</div>
-  <div class="meta">نفس القطعة · ٣ طرق</div>
+  <div class="meta">نفس القطعة · طريقتين</div>
 </header>
-
-<section id="a">
-  <div class="head">
-    <p class="tag"><i></i>1 — curtains.js</p>
-    <h1>الصورة بتتلوى مع السكرول.</h1>
-    <p class="line">شادر على صورة عادية: تمويج وانزياح ألوان خفيف كل ما تنزل، والموجة بتتحرك مع الماوس على اللابتوب.</p>
-    <p class="cost">الوزن: ٢٦ كيلو للمكتبة · MIT</p>
-  </div>
-  <div class="stage">
-    <div class="wrap" id="wrap-a">
-      <img id="a-img" src="front.webp" alt="القطعة">
-    </div>
-    <p class="hint">انزل بالسكرول</p>
-  </div>
-</section>
 
 <section id="b">
   <div class="head">
-    <p class="tag"><i></i>2 — three.js</p>
+    <p class="tag"><i></i>1 — three.js</p>
     <h1>لفة 3D بمنظور حقيقي.</h1>
     <p class="line">القطعة على مستويين في مساحة 3D، بتلف على محورها بإضاءة خفيفة — نفس الصورتين، بس بمنظور مش سحب أفقي.</p>
     <p class="cost">الوزن: ١٧٠ كيلو للمكتبة · MIT</p>
@@ -75,7 +63,7 @@
 
 <section id="c">
   <div class="head">
-    <p class="tag"><i></i>3 — Lenis</p>
+    <p class="tag"><i></i>2 — Lenis</p>
     <h1>السكرول نفسه بيبقى ناعم.</h1>
     <p class="line">الصفحة كلها بتتحرك بسلاسة بدل النطر، والصور بتمشي بسرعات مختلفة عشان تحس بالعمق.</p>
     <p class="cost">الوزن: ٧ كيلو للمكتبة · MIT</p>
@@ -104,56 +92,17 @@ function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
 requestAnimationFrame(raf);
 
 const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+/* deep links: #a #b #c jump straight to that demo */
+function jump(){
+  const id = (location.hash || '').replace('#','');
+  const el = id && document.getElementById(id);
+  if(el){ lenis.scrollTo(el, { immediate: true }); window.scrollTo(0, el.offsetTop); }
+}
+window.addEventListener('load', () => setTimeout(jump, 150));
 const progressOf = el => {
   const r = el.getBoundingClientRect();
   return clamp((window.innerHeight - r.top) / (window.innerHeight + r.height), 0, 1);
 };
-
-/* ---------- 1. curtains.js ---------- */
-(async function(){
-  let C;
-  try { C = await import('https://cdn.jsdelivr.net/npm/curtainsjs@8.1.6/+esm'); } catch(e){ return; }
-  const wrap = document.getElementById('wrap-a');
-  const img = document.getElementById('a-img');
-  const curtains = new C.Curtains({ container: wrap, alpha: true, premultipliedAlpha: false, pixelRatio: Math.min(1.5, window.devicePixelRatio || 1) });
-  const vs = `
-    precision mediump float;
-    attribute vec3 aVertexPosition; attribute vec2 aTextureCoord;
-    uniform mat4 uMVMatrix; uniform mat4 uPMatrix;
-    uniform float uTime; uniform float uScroll;
-    varying vec2 vUv; varying float vWave;
-    void main(){
-      vUv = aTextureCoord;
-      vec3 p = aVertexPosition;
-      float w = sin(p.x * 3.0 + uTime * 1.1) * 0.06 * (0.35 + uScroll);
-      p.z += w;
-      vWave = w;
-      gl_Position = uPMatrix * uMVMatrix * vec4(p, 1.0);
-    }`;
-  const fs = `
-    precision mediump float;
-    varying vec2 vUv; varying float vWave;
-    uniform sampler2D uSampler; uniform float uScroll;
-    void main(){
-      vec2 uv = vUv;
-      float shift = 0.006 * (0.3 + uScroll) + vWave * 0.25;
-      vec4 c;
-      c.r = texture2D(uSampler, uv + vec2(shift, 0.0)).r;
-      c.g = texture2D(uSampler, uv).g;
-      c.b = texture2D(uSampler, uv - vec2(shift, 0.0)).b;
-      c.a = texture2D(uSampler, uv).a;
-      gl_FragColor = c;
-    }`;
-  const plane = new C.Plane(curtains, img, {
-    vertexShader: vs, fragmentShader: fs,
-    widthSegments: 24, heightSegments: 24,
-    uniforms: { time: { name:'uTime', type:'1f', value:0 }, scroll: { name:'uScroll', type:'1f', value:0 } }
-  });
-  plane.onRender(() => {
-    plane.uniforms.time.value += 1/60;
-    plane.uniforms.scroll.value = progressOf(document.getElementById('a'));
-  });
-})();
 
 /* ---------- 2. three.js ---------- */
 (async function(){
