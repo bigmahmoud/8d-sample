@@ -513,6 +513,21 @@
   });
   measure(); render();
 
+  /* capture hooks: #demo=<key> opens a product with the lens placed; #scroll=0.5 jumps */
+  (function(){
+    var h = location.hash || '';
+    var m = /demo=([a-z]+)/.exec(h), sc = /scroll=([0-9.]+)/.exec(h);
+    if (sc) setTimeout(function(){ window.scrollTo(0, docH * parseFloat(sc[1])); render(); }, 500);
+    if (m && P[m[1]]) setTimeout(function(){
+      openProduct(m[1]);
+      setTimeout(function(){
+        var box = document.getElementById('pv'), l = document.getElementById('pvLens');
+        var r = box.getBoundingClientRect();
+        if (l && l.__place) l.__place(r.width * 0.5, r.height * 0.55);
+      }, 500);
+    }, 600);
+  })();
+
   window.__jump = function(f){ window.scrollTo(0, docH * f); render(); return { y: window.scrollY, docH: docH }; };
   window.__open = function(k){ openProduct(k); return !!P[k]; };
   window.__turn = function(sel){ var b = document.querySelectorAll('.turn')[sel || 0]; if (b) b.click(); return !!b; };
