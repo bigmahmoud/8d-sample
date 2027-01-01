@@ -6,126 +6,155 @@
 <meta name="theme-color" content="#ffffff">
 <title>B!G — المجموعة</title>
 <style>
-  :root{
-    --ink:#0b0b0c; --paper:#fff; --muted:#6b6b72; --line:#ececef; --soft:#f6f6f7;
-    --ease:cubic-bezier(.22,.61,.36,1);
-  }
+  :root{ --ink:#0a0a0b; --paper:#fff; --muted:#6f6f76; --line:#e6e6ea; --ease:cubic-bezier(.22,.61,.36,1); }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; background:var(--paper); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,sans-serif;
     -webkit-font-smoothing:antialiased; }
   body{ overflow-x:hidden; }
   body.lock{ overflow:hidden; }
+  img{ display:block; }
 
-  /* ---------- header ---------- */
-  .hdr{ position:fixed; inset-inline:0; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between;
-    padding:12px 16px; background:rgba(255,255,255,.86);
-    -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
-    border-bottom:1px solid var(--line); }
-  .brand{ font-weight:900; letter-spacing:-.02em; font-size:17px; }
-  .brand i{ font-style:normal; color:#b9b9c0; font-weight:600; font-size:11px; letter-spacing:.1em; margin-inline-start:6px; }
-  .lang{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font-size:12px; font-weight:700;
-    color:var(--ink); cursor:pointer; font-family:inherit; }
-  .prog{ position:fixed; top:0; inset-inline-start:0; height:2px; width:0; background:var(--ink); z-index:61; }
+  /* header */
+  .hdr{ position:fixed; inset-inline:0; top:0; z-index:70; display:flex; align-items:center; justify-content:space-between;
+    padding:13px 18px; background:rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4); }
+  .hdr::after{ content:""; position:absolute; inset-inline:0; bottom:0; height:1px; background:var(--line); }
+  .brand{ font-weight:900; font-size:16px; letter-spacing:-.01em; }
+  .brand i{ font-style:normal; font-weight:600; font-size:9.5px; letter-spacing:.22em; color:#b3b3ba; margin-inline-start:7px; }
+  .lang{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:11.5px;
+    font-weight:800; font-family:inherit; cursor:pointer; color:var(--ink); }
+  .prog{ position:fixed; top:0; inset-inline-start:0; height:2px; width:0; background:var(--ink); z-index:71; }
 
-  /* ---------- depth sections ---------- */
-  .sec{ position:relative; perspective:1000px; perspective-origin:50% 45%; }
-  .d{ transform-style:preserve-3d; will-change:transform,opacity; }
+  .wrap{ position:relative; overflow:hidden; }
+  .m{ will-change:transform,opacity; }
 
-  /* ---------- hero ---------- */
-  .hero{ min-height:78vh; display:flex; flex-direction:column; justify-content:flex-end; padding:110px 20px 34px; overflow:hidden; }
-  .ghost{ position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding-top:2px; pointer-events:none;
-    font-size:clamp(86px,33vw,230px); font-weight:900; letter-spacing:-.05em; color:#f5f5f8; user-select:none; }
-  .kicker{ font-size:11px; letter-spacing:.16em; color:#9a9aa2; margin:0 0 10px; }
-  .hero h1{ margin:0; font-size:clamp(38px,13vw,64px); line-height:.98; letter-spacing:-.035em; font-weight:900; }
-  .hero p{ margin:12px 0 0; font-size:13.5px; line-height:1.7; color:var(--muted); max-width:30ch; }
-  .hint{ margin-top:20px; font-size:11px; color:#a6a6ad; display:flex; align-items:center; gap:7px; }
-  .hint span{ display:inline-block; width:1px; height:26px; background:linear-gradient(#c9c9cf,transparent); }
+  /* ---------- 1. hero ---------- */
+  .hero{ position:relative; height:108vh; overflow:hidden; }
+  .hero .pic{ position:absolute; top:7vh; inset-inline-end:-9vw; width:97vw; }
+  .hero .pic img{ width:100%; height:auto; }
+  .hero .ghost{ position:absolute; top:1vh; inset-inline-start:-6vw; font-size:34vw; line-height:.8; font-weight:900;
+    letter-spacing:-.06em; color:#f4f4f7; white-space:nowrap; pointer-events:none; }
+  .hero .type{ position:absolute; inset-inline-start:18px; bottom:14vh; z-index:3; }
+  .hero .type .k{ font-size:10.5px; letter-spacing:.2em; color:#9d9da5; margin:0 0 10px; }
+  .hero h1{ margin:0; font-size:16vw; line-height:.84; letter-spacing:-.045em; font-weight:900; }
+  .hero .sub{ margin:14px 0 0; font-size:12.5px; line-height:1.75; color:var(--muted); max-width:24ch; }
+  .hero .meta{ margin-top:16px; padding-top:11px; border-top:1px solid var(--line); display:flex; gap:14px;
+    font-size:9.5px; letter-spacing:.18em; color:#a9a9b0; }
+  .hero .side{ position:absolute; inset-inline-end:14px; top:38vh; z-index:3; writing-mode:vertical-rl;
+    font-size:9.5px; letter-spacing:.26em; color:#a9a9b0; }
+  .hero .scroll{ position:absolute; inset-inline-start:18px; bottom:5vh; z-index:3; display:flex; align-items:center; gap:8px;
+    font-size:10px; letter-spacing:.16em; color:#a9a9b0; }
+  .hero .scroll span{ width:34px; height:1px; background:#d4d4d9; display:block; }
 
-  /* ---------- chips ---------- */
-  .chips{ position:sticky; top:53px; z-index:50; display:flex; gap:8px; padding:10px 16px; overflow-x:auto;
-    background:rgba(255,255,255,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line); scrollbar-width:none; }
-  .chips::-webkit-scrollbar{ display:none; }
-  .chip{ flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#6b6b72; border-radius:999px;
-    padding:8px 15px; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; transition:.25s var(--ease); }
-  .chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  /* ---------- 2. featured ---------- */
+  .feat{ position:relative; padding:6vh 0 0; }
+  .feat .big{ position:relative; width:100vw; overflow:hidden; background:#fff; }
+  .feat .big img{ width:100%; height:auto; }
+  .feat .idx{ position:absolute; top:12px; inset-inline-start:16px; font-size:10px; letter-spacing:.22em; color:#a9a9b0; z-index:3; }
+  .feat .cap{ position:relative; padding:16px 18px 0; display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+  .feat .cap h2{ margin:0; font-size:30px; line-height:1; letter-spacing:-.035em; font-weight:900; max-width:56%; }
+  .feat .cap .pr{ text-align:end; }
+  .feat .cap .pr b{ display:block; font-size:15px; font-weight:800; }
+  .feat .cap .pr i{ font-style:normal; font-size:10px; color:#a9a9b0; letter-spacing:.06em; }
+  .feat .note{ margin:14px 18px 0; padding-top:12px; border-top:1px solid var(--line); font-size:12px; line-height:1.85; color:var(--muted); }
 
-  /* ---------- grid ---------- */
-  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 12px 26px; }
-  .card{ position:relative; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden;
-    cursor:pointer; transform-style:preserve-3d; }
-  .card .ph{ position:relative; aspect-ratio:4/5; background:#fff; overflow:hidden; }
-  .card .ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
-    transition:transform .6s var(--ease), opacity .35s var(--ease); }
-  .card .ph img.back{ opacity:0; }
-  .card.flipped .ph img.front{ opacity:0; }
-  .card.flipped .ph img.back{ opacity:1; }
-  .card .meta{ padding:9px 10px 11px; }
-  .card .nm{ font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1.3; }
-  .card .pr{ font-size:12px; color:var(--muted); margin-top:4px; }
-  .card .pr b{ color:var(--ink); font-weight:800; }
-  .flip{ position:absolute; top:8px; inset-inline-start:8px; z-index:3; width:30px; height:30px; border-radius:50%;
-    border:1px solid rgba(0,0,0,.07); background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    display:grid; place-items:center; cursor:pointer; padding:0; }
-  .flip svg{ width:14px; height:14px; stroke:#0b0b0c; fill:none; stroke-width:1.6; }
-  .lens{ position:absolute; z-index:4; width:104px; height:104px; border-radius:50%; pointer-events:none; overflow:hidden;
-    opacity:0; transform:scale(.6); transition:opacity .25s var(--ease), transform .25s var(--ease);
-    box-shadow:0 10px 26px -10px rgba(0,0,0,.5), inset 0 0 0 1.5px rgba(255,255,255,.85);
-    -webkit-backdrop-filter:blur(1px) saturate(1.15); backdrop-filter:blur(1px) saturate(1.15); }
+  /* ---------- 3. staggered pair ---------- */
+  .pair{ position:relative; padding:14vh 0 4vh; }
+  .pair .one{ width:82vw; margin-inline-start:auto; margin-inline-end:0; }
+  .pair .two{ width:63vw; margin-inline-start:16px; margin-top:-12vh; }
+  .pair .one, .pair .two{ position:relative; }
+  .pair img{ width:100%; height:auto; }
+  .pair .lb{ margin-top:10px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .pair .lb .n{ font-size:11.5px; font-weight:700; letter-spacing:-.01em; }
+  .pair .lb .p{ font-size:10.5px; color:var(--muted); white-space:nowrap; }
+  .pair .num{ position:absolute; top:6px; inset-inline-end:8px; font-size:9.5px; letter-spacing:.2em; color:#b3b3ba; }
+
+  /* ---------- 4. strip / story ---------- */
+  .story{ position:relative; padding:16vh 0 14vh; }
+  .marq{ display:flex; gap:0; white-space:nowrap; font-size:16vw; font-weight:900; letter-spacing:-.05em; color:#fff;
+    -webkit-text-stroke:1px #dcdce1; line-height:1; }
+  .marq b{ font-weight:900; }
+  .story .quote{ margin:8vh 18px 0; font-size:19px; line-height:1.5; letter-spacing:-.02em; font-weight:800; max-width:26ch; }
+  .story .quote em{ font-style:normal; color:#b3b3ba; }
+  .story .sub{ margin:14px 18px 0; font-size:12px; line-height:1.85; color:var(--muted); max-width:28ch; }
+  .story .detail{ margin-top:9vh; width:100vw; height:48vh; overflow:hidden; position:relative; }
+  .story .detail img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; transform:scale(1.22); }
+  .story .detail .dc{ position:absolute; bottom:12px; inset-inline-start:16px; font-size:9.5px; letter-spacing:.2em; color:#fff;
+    mix-blend-mode:difference; }
+
+  /* ---------- 5. rail ---------- */
+  .railsec{ padding:10vh 0 6vh; }
+  .railhd{ display:flex; align-items:baseline; justify-content:space-between; padding:0 18px 14px; }
+  .railhd h3{ margin:0; font-size:15px; letter-spacing:-.01em; font-weight:900; }
+  .railhd i{ font-style:normal; font-size:10px; letter-spacing:.18em; color:#a9a9b0; }
+  .rail{ display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 18px 4px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .rail::-webkit-scrollbar{ display:none; }
+  .r{ flex:0 0 64vw; scroll-snap-align:center; position:relative; }
+  .r img{ width:100%; height:auto; }
+  .r .n{ margin-top:9px; font-size:11.5px; font-weight:700; }
+  .r .p{ font-size:10.5px; color:var(--muted); margin-top:2px; }
+
+  /* ---------- 6. closing ---------- */
+  .close{ padding:14vh 18px 8vh; border-top:1px solid var(--line); margin-top:10vh; }
+  .close h2{ margin:0; font-size:13vw; line-height:.88; letter-spacing:-.045em; font-weight:900; }
+  .close .num{ margin-top:18px; font-size:13px; letter-spacing:.04em; }
+  .close .adr{ margin-top:10px; font-size:11.5px; line-height:1.9; color:var(--muted); }
+  .cta{ display:inline-flex; align-items:center; gap:10px; margin-top:24px; padding:16px 24px; border-radius:999px;
+    background:var(--ink); color:#fff; text-decoration:none; font-size:14.5px; font-weight:800; }
+  .cta svg{ width:18px; height:18px; fill:#fff; }
+  .credit{ margin-top:36px; font-size:9.5px; letter-spacing:.24em; color:#c0c0c6; }
+
+  /* ---------- lens + turn ---------- */
+  .lensbox{ position:relative; overflow:hidden; }
+  .lens{ position:absolute; z-index:6; width:112px; height:112px; border-radius:50%; overflow:hidden; pointer-events:none;
+    opacity:0; transform:scale(.55); transition:opacity .22s var(--ease), transform .22s var(--ease);
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,255,255,.9); }
   .lens img{ position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
-  .lens::after{ content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
-    background:radial-gradient(60% 55% at 32% 26%, rgba(255,255,255,.34), rgba(255,255,255,0) 62%); }
-  .card.lens-on .lens, .lens-on .lens{ opacity:1; transform:scale(1); }
+  .lens::after{ content:""; position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(58% 52% at 30% 24%, rgba(255,255,255,.38), rgba(255,255,255,0) 64%); }
+  .lens-on .lens{ opacity:1; transform:scale(1); }
+  .turn{ position:absolute; z-index:7; bottom:12px; inset-inline-end:12px; width:38px; height:38px; border-radius:50%;
+    border:1px solid rgba(0,0,0,.08); background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); display:grid; place-items:center; padding:0; cursor:pointer; }
+  .turn svg{ width:15px; height:15px; stroke:#0a0a0b; fill:none; stroke-width:1.6; }
 
-  /* ---------- depth band ---------- */
-  .band{ padding:70px 20px; overflow:hidden; }
-  .band h2{ margin:0; font-size:clamp(30px,10vw,50px); line-height:1.02; letter-spacing:-.035em; font-weight:900; }
-  .band p{ margin:12px 0 0; font-size:13px; color:var(--muted); max-width:32ch; line-height:1.75; }
-
-  /* ---------- product view ---------- */
-  .sheet{ position:fixed; inset:0; z-index:80; display:none; }
+  /* ---------- product sheet ---------- */
+  .sheet{ position:fixed; inset:0; z-index:90; display:none; }
   .sheet.on{ display:block; }
-  .sheet .veil{ position:absolute; inset:0; background:rgba(10,10,12,.42); opacity:0; transition:opacity .3s var(--ease); }
+  .veil{ position:absolute; inset:0; background:rgba(8,8,10,.45); opacity:0; transition:opacity .3s var(--ease); }
   .sheet.on .veil{ opacity:1; }
   .panel{ position:absolute; inset-inline:0; bottom:0; max-height:94vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
-    background:#fff; border-radius:20px 20px 0 0; transform:translateY(24px); opacity:.6;
-    transition:transform .42s var(--ease), opacity .3s var(--ease); padding-bottom:26px; }
+    background:#fff; border-radius:22px 22px 0 0; transform:translateY(26px); opacity:.5;
+    transition:transform .44s var(--ease), opacity .3s var(--ease); padding-bottom:24px; }
   .sheet.on .panel{ transform:translateY(0); opacity:1; }
-  .grab{ width:42px; height:4px; border-radius:99px; background:#e2e2e6; margin:9px auto 4px; }
-  .pv{ position:relative; aspect-ratio:4/5; background:#fff; overflow:hidden; touch-action:pan-y; }
+  .grab{ width:44px; height:4px; border-radius:99px; background:#e4e4e8; margin:9px auto 2px; }
+  .pv{ position:relative; aspect-ratio:4/5; overflow:hidden; background:#fff; }
   .pv img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .3s var(--ease); }
   .pv img.back{ opacity:0; }
-  .pv.flipped img.front{ opacity:0; } .pv.flipped img.back{ opacity:1; }
-  .pv .turnhint{ position:absolute; bottom:10px; inset-inline:0; text-align:center; font-size:11px; color:#a2a2aa; }
-  .pv .lens{ width:132px; height:132px; }
+  .pv .turnhint{ position:absolute; bottom:10px; inset-inline:0; text-align:center; font-size:10.5px; color:#a9a9b0; }
   .pinfo{ padding:14px 18px 0; }
-  .pinfo h3{ margin:0; font-size:20px; letter-spacing:-.02em; }
-  .pinfo .pp{ margin:6px 0 0; font-size:15px; font-weight:800; }
-  .pinfo .pp small{ font-weight:500; color:#a2a2aa; font-size:11px; margin-inline-start:6px; }
-  .row{ margin-top:16px; }
-  .row .lb{ font-size:11px; letter-spacing:.1em; color:#9a9aa2; margin-bottom:8px; }
-  .sizes{ display:flex; gap:8px; flex-wrap:wrap; }
-  .sz{ min-width:46px; padding:11px 0; text-align:center; border:1px solid var(--line); border-radius:11px; background:#fff;
+  .pinfo .top{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .pinfo h3{ margin:0; font-size:21px; letter-spacing:-.025em; font-weight:900; max-width:66%; }
+  .pinfo .pp{ font-size:15px; font-weight:800; text-align:end; }
+  .pinfo .pp small{ display:block; font-weight:500; color:#a9a9b0; font-size:10px; margin-top:3px; }
+  .row{ margin-top:18px; }
+  .row .lb{ font-size:10px; letter-spacing:.18em; color:#a9a9b0; margin-bottom:9px; }
+  .sizes{ display:flex; gap:8px; }
+  .sz{ flex:1; padding:13px 0; text-align:center; border:1px solid var(--line); border-radius:12px; background:#fff;
     font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; }
   .sz[aria-pressed="true"]{ background:var(--ink); color:#fff; border-color:var(--ink); }
   .cols{ display:flex; gap:10px; }
   .col{ width:30px; height:30px; border-radius:50%; border:1px solid var(--line); cursor:pointer; }
   .col[aria-pressed="true"]{ box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
-  .wa{ display:flex; align-items:center; justify-content:center; gap:9px; margin:20px 18px 0; padding:16px;
+  .wa{ display:flex; align-items:center; justify-content:center; gap:9px; margin:22px 18px 0; padding:17px;
     background:var(--ink); color:#fff; border-radius:14px; text-decoration:none; font-size:15px; font-weight:800; }
   .wa svg{ width:19px; height:19px; fill:#fff; }
-  .x{ position:absolute; top:10px; inset-inline-end:12px; z-index:5; width:34px; height:34px; border-radius:50%;
-    border:1px solid var(--line); background:rgba(255,255,255,.94); font-size:17px; line-height:1; cursor:pointer; }
+  .x{ position:absolute; top:12px; inset-inline-end:12px; z-index:8; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(255,255,255,.95); font-size:16px; line-height:1; cursor:pointer; }
 
-  /* ---------- footer ---------- */
-  .ft{ padding:44px 20px 90px; border-top:1px solid var(--line); }
-  .ft b{ display:block; font-size:13px; }
-  .ft p{ margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.8; }
-  .ft a{ color:var(--ink); }
-  .credit{ margin-top:26px; font-size:11px; letter-spacing:.14em; color:#b9b9c0; }
-  .hud{ position:fixed; inset-inline-end:12px; bottom:10px; z-index:55; font-size:10px; color:#c3c3c9; pointer-events:none; }
-  @media (prefers-reduced-motion: reduce){ .d{ transform:none !important; opacity:1 !important; } }
+  @media (prefers-reduced-motion: reduce){ .m{ transform:none !important; opacity:1 !important; } }
 </style>
 </head>
 <body>
@@ -135,68 +164,105 @@
   <button class="lang" id="lang">EN</button>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="glass" x="-30%" y="-30%" width="160%" height="160%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
+<div class="wrap">
 
-<!-- HERO -->
-<section class="sec hero">
-  <div class="ghost d" data-d="-560" data-p=".5" data-ar="المجموعة" data-en="Collection">المجموعة</div>
-  <div class="d" data-d="-240" data-p=".95">
-    <p class="kicker" data-ar="B!G — شتاء ٢٧" data-en="B!G — Winter 27">B!G — شتاء ٢٧</p>
-    <h1 data-ar="هدوم<br>بتتحس<br>قبل ما تلبس." data-en="Clothes<br>you feel<br>before you wear.">هدوم<br>بتتحس<br>قبل ما تلبس.</h1>
-    <p data-ar="سويت شيرت وهودي وأطقم. عدسة تكبّر القماش تحت صباعك، وكل قطعة ليها ضهر." data-en="Sweatshirts, hoodies and sets. A lens that magnifies the fabric under your finger, and every piece has a back.">سويت شيرت وهودي وأطقم. عدسة تكبّر القماش تحت صباعك، وكل قطعة ليها ضهر.</p>
-    <div class="hint"><span></span> <i style="font-style:normal" data-ar="اسحب لتحت" data-en="Scroll">اسحب لتحت</i></div>
-  </div>
-</section>
+  <!-- 1 -->
+  <section class="hero">
+    <div class="ghost m" data-y="0.35" data-z="-500">المجموعة</div>
+    <div class="pic m" data-y="0.16" data-s="0.06"><img src="https://megho-menswear.pages.dev/assets/img/monogram-hoodie-brown-1.jpg" alt="هودي مونوغرام" fetchpriority="high"></div>
+    <div class="type m" data-y="0.42" data-z="-120">
+      <p class="k" data-ar="B!G — شتاء ٢٧" data-en="B!G — Winter 27">B!G — شتاء ٢٧</p>
+      <h1 data-ar="القماش<br>بيتحس." data-en="The fabric<br>you can feel.">القماش<br>بيتحس.</h1>
+      <p class="sub" data-ar="سويت شيرت وهودي وأطقم، قطن ٤٠٠ جرام. المس الصورة وشوف النسيج." data-en="Sweatshirts, hoodies and sets in 400gsm cotton. Touch a photo and see the weave.">سويت شيرت وهودي وأطقم، قطن ٤٠٠ جرام. المس الصورة وشوف النسيج.</p>
+      <div class="meta"><span data-ar="٨ قطع" data-en="8 pieces">٨ قطع</span><span data-ar="M — XXL" data-en="M — XXL">M — XXL</span><span data-ar="قطن ٤٠٠ جم" data-en="400 GSM">قطن ٤٠٠ جم</span></div>
+    </div>
+    <div class="side m" data-y="0.2">B!G — 2027</div>
+    <div class="scroll"><span></span> <i style="font-style:normal" data-ar="اسحب" data-en="Scroll">اسحب</i></div>
+  </section>
 
-<nav class="chips" id="chips"></nav>
+  <!-- 2 featured -->
+  <section class="feat">
+    <div class="big lensbox m" data-y="0.1" data-s="0.05" data-key="mono">
+      <div class="idx">01</div>
+      <img class="ph" src="https://megho-menswear.pages.dev/assets/img/monogram-hoodie-brown-1.jpg" alt="">
+      <img class="phb" src="https://megho-menswear.pages.dev/assets/img/monogram-hoodie-brown-2.jpg" alt="" style="display:none">
+      <div class="lens"><img alt=""></div>
+      <button class="turn" type="button" aria-label="لفة"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+    </div>
+    <div class="cap m" data-y="0.3" data-z="-140">
+      <h2 data-ar="هودي مونوغرام" data-en="Monogram Hoodie">هودي مونوغرام</h2>
+      <div class="pr"><b data-price="1350"></b><i data-ar="سعر مؤقت" data-en="placeholder">سعر مؤقت</i></div>
+    </div>
+    <p class="note m" data-y="0.24" data-z="-80" data-ar="قطن ٤٠٠ جرام، قصة واسعة، تطريز على الصدر مش طبعة. الكابوشن مبطن والتطريز متطبق باليد." data-en="400gsm cotton, boxy cut, chest embroidery — not a print. Lined hood, hand-finished embroidery.">قطن ٤٠٠ جرام، قصة واسعة، تطريز على الصدر مش طبعة. الكابوشن مبطن والتطريز متطبق باليد.</p>
+  </section>
 
-<main class="sec">
-  <div class="grid" id="grid"></div>
-</main>
+  <!-- 3 staggered pair -->
+  <section class="pair">
+    <div class="one lensbox m" data-y="0.13" data-s="0.05" data-key="armani">
+      <div class="num">02</div>
+      <img class="ph" src="https://megho-menswear.pages.dev/assets/img/armani-exchange-hoodie-black-1.jpg" alt="" loading="lazy">
+      <div class="lens"><img alt=""></div>
+      <div class="lb"><span class="n" data-ar="هودي أرماني" data-en="Armani Exchange Hoodie">هودي أرماني</span><span class="p" data-price="1300"></span></div>
+    </div>
+    <div class="two lensbox m" data-y="0.22" data-s="0.05" data-key="halfzip">
+      <div class="num">03</div>
+      <img class="ph" src="https://megho-menswear.pages.dev/assets/img/half-zip-sweatshirt-white-1.jpg" alt="" loading="lazy">
+      <img class="phb" src="https://megho-menswear.pages.dev/assets/img/half-zip-sweatshirt-white-2.jpg" alt="" style="display:none">
+      <div class="lens"><img alt=""></div>
+      <button class="turn" type="button" aria-label="لفة"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
+      <div class="lb"><span class="n" data-ar="هاف زيب أبيض" data-en="Half-Zip — White">هاف زيب أبيض</span><span class="p" data-price="1250"></span></div>
+    </div>
+  </section>
 
-<section class="sec band">
-  <div class="d" data-d="-320" data-p="1">
-    <h2 data-ar="القماش<br>بيبان<br>من قريب." data-en="The fabric<br>shows<br>up close.">القماش<br>بيبان<br>من قريب.</h2>
-    <p data-ar="المس أي صورة وشوف العدسة بتكبّر التفاصيل: الوزن، الحبكة، التطريز. كل الأسعار مؤقتة لحد ما تتأكد." data-en="Touch any photo and the lens magnifies the detail: weight, stitching, embroidery. Every price is a placeholder.">المس أي صورة وشوف العدسة بتكبّر التفاصيل: الوزن، الحبكة، التطريز. كل الأسعار مؤقتة لحد ما تتأكد.</p>
-  </div>
-</section>
+  <!-- 4 story -->
+  <section class="story">
+    <div class="marq m" data-y="0" data-x="0.35"><b data-ar="قطن ٤٠٠ جرام · تفاصيل · قطن ٤٠٠ جرام ·" data-en="400GSM COTTON · DETAIL · 400GSM COTTON ·">قطن ٤٠٠ جرام · تفاصيل · قطن ٤٠٠ جرام ·</b></div>
+    <p class="quote m" data-y="0.26" data-z="-140" data-ar="القطعة التقيلة بتبان من أول لمسة. <em>الوزن، الحبكة، والتطريز</em> — كله بيتقرأ من قريب." data-en="A heavy piece shows from the first touch. <em>Weight, stitch, embroidery</em> — all of it reads up close.">القطعة التقيلة بتبان من أول لمسة. <em>الوزن، الحبكة، والتطريز</em> — كله بيتقرأ من قريب.</p>
+    <p class="sub m" data-y="0.2" data-ar="عشان كده كل صورة هنا فيها عدسة: المسها وتكبّر النسيج تحت صباعك." data-en="That is why every photo here carries a lens: touch it and the weave magnifies under your finger.">عشان كده كل صورة هنا فيها عدسة: المسها وتكبّر النسيج تحت صباعك.</p>
+    <div class="detail m" data-y="0.3" data-s="0.06">
+      <img src="https://megho-menswear.pages.dev/assets/img/crest-sweatshirt-black-1.jpg" alt="" loading="lazy">
+      <div class="dc" data-ar="تفاصيل التطريز — قطن ٤٠٠ جم" data-en="EMBROIDERY DETAIL — 400 GSM">تفاصيل التطريز — قطن ٤٠٠ جم</div>
+    </div>
+  </section>
 
-<footer class="sec ft">
-  <div class="d" data-d="-160" data-p=".8">
-    <b data-ar="B!G — كانال ستريت، المنصورة ٢، الدقهلية ٧٦٦١٣١٣" data-en="B!G — Canal Street, Mansoura 2, Dakahlia 7661313">B!G — كانال ستريت، المنصورة ٢، الدقهلية ٧٦٦١٣١٣</b>
-    <p><i style="font-style:normal" data-ar="أوردرات واتساب: " data-en="WhatsApp orders: ">أوردرات واتساب: </i><a href="https://wa.me/201555272649">01555272649</a><br><i style="font-style:normal" data-ar="توصيل ٢٤ ساعة في المنصورة، ٤٨ ساعة بره." data-en="Delivery 24h in Mansoura, 48h elsewhere.">توصيل ٢٤ ساعة في المنصورة، ٤٨ ساعة بره.</i></p>
+  <!-- 5 rail -->
+  <section class="railsec">
+    <div class="railhd"><h3 data-ar="باقي المجموعة" data-en="The rest of the drop">باقي المجموعة</h3><i>04 — 08</i></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <!-- 6 closing -->
+  <section class="close">
+    <h2 class="m" data-y="0.3" data-z="-160" data-ar="اطلبها<br>على واتساب." data-en="Order it<br>on WhatsApp.">اطلبها<br>على واتساب.</h2>
+    <div class="num m" data-y="0.18"><a href="https://wa.me/201555272649" style="color:inherit;text-decoration:none">01555272649</a></div>
+    <div class="adr m" data-y="0.12" data-ar="B!G — كانال ستريت، المنصورة ٢، الدقهلية ٧٦٦١٣١٣<br>توصيل ٢٤ ساعة في المنصورة، ٤٨ ساعة بره." data-en="B!G — Canal Street, Mansoura 2, Dakahlia 7661313<br>Delivery 24h in Mansoura, 48h elsewhere.">B!G — كانال ستريت، المنصورة ٢، الدقهلية ٧٦٦١٣١٣<br>توصيل ٢٤ ساعة في المنصورة، ٤٨ ساعة بره.</div>
+    <a class="cta" href="https://wa.me/201555272649">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.4-.5-3.3-1.9-4.3-3.7-.5-.9-.7-1.7-.5-2.3.1-.5.5-.9.8-1.1.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.4.7 1.6 1.8 2.4 2.1.3.1.5.1.6-.1l.5-.6c.2-.2.3-.2.5-.1l1.6.8c.3.1.4.2.4.4 0 .1 0 .5-.1.6Z"/></svg>
+      <span data-ar="كلّمنا على واتساب" data-en="Message us on WhatsApp">كلّمنا على واتساب</span>
+    </a>
     <div class="credit">DESIGNED BY B!G</div>
-  </div>
-</footer>
+  </section>
+</div>
 
-<div class="hud" id="hud"></div>
-
-<!-- PRODUCT VIEW -->
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="veil" id="veil"></div>
   <div class="panel" id="panel" role="dialog" aria-modal="true">
     <div class="grab"></div>
     <button class="x" id="close" aria-label="إغلاق">✕</button>
-    <div class="pv" id="pv">
+    <div class="pv lensbox" id="pv">
       <img class="front" id="pvFront" alt="">
       <img class="back" id="pvBack" alt="">
       <div class="lens" id="pvLens"><img alt=""></div>
-      <div class="turnhint" id="turnHint">اسحب يمين أو شمال للفة</div>
+      <div class="turnhint" id="turnHint"></div>
     </div>
     <div class="pinfo">
-      <h3 id="pName"></h3>
-      <p class="pp"><span id="pPrice"></span> <small id="pPriceNote">سعر مؤقت</small></p>
-      <div class="row"><div class="lb" id="lbSize">المقاس</div><div class="sizes" id="sizes"></div></div>
-      <div class="row"><div class="lb" id="lbCol">اللون</div><div class="cols" id="cols"></div></div>
+      <div class="top"><h3 id="pName"></h3><div class="pp"><span id="pPrice"></span><small id="pPriceNote"></small></div></div>
+      <div class="row"><div class="lb" id="lbSize"></div><div class="sizes" id="sizes"></div></div>
+      <div class="row"><div class="lb" id="lbCol"></div><div class="cols" id="cols"></div></div>
     </div>
     <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.4-.5-3.3-1.9-4.3-3.7-.5-.9-.7-1.7-.5-2.3.1-.5.5-.9.8-1.1.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.4.7 1.6 1.8 2.4 2.1.3.1.5.1.6-.1l.5-.6c.2-.2.3-.2.5-.1l1.6.8c.3.1.4.2.4.4 0 .1 0 .5-.1.6Z"/></svg>
-      <span id="waLabel">اطلب على واتساب</span>
+      <span id="waLabel"></span>
     </a>
   </div>
 </div>
@@ -206,107 +272,66 @@
 (function(){
   var CDN = 'https://megho-menswear.pages.dev/assets/img/';
   var PHONE = '201555272649';
-
-  var P = [
-    { id:'boss',     img:'boss-sweatshirt-white',      ar:'سويت شيرت BOSS أبيض',      en:'BOSS Sweatshirt — White',     price:1150, cat:'sweat', back:true,  colors:['#f4f4f2','#0b0b0c'] },
-    { id:'mono',     img:'monogram-hoodie-brown',      ar:'هودي مونوغرام بني',        en:'Monogram Hoodie — Brown',     price:1350, cat:'hoodie', back:true, colors:['#5a4632'] },
-    { id:'casabl',   img:'casablanca-sweatshirt-cream', ar:'سويت شيرت كازابلانكا كريمي', en:'Casablanca Sweatshirt — Cream', price:1450, cat:'sweat', back:true, colors:['#efe9d8'] },
-    { id:'halfzip',  img:'half-zip-sweatshirt-white',  ar:'هاف زيب أبيض',             en:'Half-Zip — White',            price:1250, cat:'sweat', back:true, colors:['#f7f7f5'] },
-    { id:'armani',   img:'armani-exchange-hoodie-black', ar:'هودي أرماني أسود',       en:'Armani Exchange Hoodie',      price:1300, cat:'hoodie', back:false, colors:['#0d0d0f'] },
-    { id:'crest',    img:'crest-sweatshirt-black',     ar:'سويت شيرت كريست أسود',     en:'Crest Sweatshirt — Black',    price:1200, cat:'sweat', back:false, colors:['#101012'] },
-    { id:'overshirt',img:'olive-overshirt-olive',      ar:'أوفرشيرت زيتي',            en:'Olive Overshirt',             price:1500, cat:'jacket', back:false, colors:['#4c4f33'] },
-    { id:'set',      img:'set-black-black',            ar:'طقم أسود',                 en:'Black Set',                   price:1600, cat:'set', back:false, colors:['#0d0d0f'] }
-  ];
   var SIZES = ['M','L','XL','XXL'];
+
+  var P = {
+    mono:    { img:'monogram-hoodie-brown',      ar:'هودي مونوغرام',        en:'Monogram Hoodie',        price:1350, back:true,  colors:['#5a4632'] },
+    armani:  { img:'armani-exchange-hoodie-black', ar:'هودي أرماني',        en:'Armani Exchange Hoodie',  price:1300, back:false, colors:['#0d0d0f'] },
+    halfzip: { img:'half-zip-sweatshirt-white',  ar:'هاف زيب أبيض',          en:'Half-Zip — White',        price:1250, back:true,  colors:['#f7f7f5'] },
+    boss:    { img:'boss-sweatshirt-white',      ar:'سويت شيرت BOSS أبيض',   en:'BOSS Sweatshirt — White', price:1150, back:true,  colors:['#f4f4f2'] },
+    casabl:  { img:'casablanca-sweatshirt-cream',ar:'سويت شيرت كازابلانكا',  en:'Casablanca Sweatshirt',   price:1450, back:true,  colors:['#efe9d8'] },
+    crest:   { img:'crest-sweatshirt-black',     ar:'سويت شيرت كريست',       en:'Crest Sweatshirt',        price:1200, back:false, colors:['#101012'] },
+    olive:   { img:'olive-overshirt-olive',      ar:'أوفرشيرت زيتي',         en:'Olive Overshirt',         price:1500, back:false, colors:['#4c4f33'] },
+    set:     { img:'set-black-black',            ar:'طقم أسود',              en:'Black Set',               price:1600, back:false, colors:['#0d0d0f'] }
+  };
+  var RAIL = ['boss','casabl','crest','olive','set'];
   var T = {
-    ar:{ all:'الكل', hoodie:'هودي', sweat:'سويت شيرت', jacket:'جاكيت', set:'طقم', size:'المقاس', col:'اللون', order:'اطلب على واتساب', note:'سعر مؤقت', hint:'اسحب يمين أو شمال للفة' },
-    en:{ all:'All', hoodie:'Hoodies', sweat:'Sweatshirts', jacket:'Jackets', set:'Sets', size:'Size', col:'Colour', order:'Order on WhatsApp', note:'placeholder price', hint:'Drag left or right to turn' }
+    ar:{ size:'المقاس', col:'اللون', order:'اطلب على واتساب', note:'سعر مؤقت', hint:'اسحب يمين أو شمال للفة' },
+    en:{ size:'Size', col:'Colour', order:'Order on WhatsApp', note:'placeholder price', hint:'Drag left or right to turn' }
   };
   var lang = 'ar';
-
   function t(k){ return T[lang][k]; }
-  function money(n){ return lang==='ar' ? n.toLocaleString('ar-EG') + ' ج.م' : 'EGP ' + n.toLocaleString('en-GB'); }
+  function money(n){ return lang === 'ar' ? n.toLocaleString('ar-EG') + ' ج.م' : 'EGP ' + n.toLocaleString('en-GB'); }
+  function nm(p){ return lang === 'ar' ? p.ar : p.en; }
+  function src(p, n){ return CDN + p.img + '-' + n + '.jpg'; }
 
-  /* ---------- build chips + grid ---------- */
-  var chipsEl = document.getElementById('chips');
-  var gridEl = document.getElementById('grid');
-  var cats = [['all','all'],['hoodie','hoodie'],['sweat','sweat'],['jacket','jacket'],['set','set']];
-
-  function renderChips(){
-    chipsEl.innerHTML = '';
-    cats.forEach(function(c, i){
-      var b = document.createElement('button');
-      b.className = 'chip'; b.type = 'button';
-      b.textContent = t(c[0]);
-      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.dataset.cat = c[1];
-      b.onclick = function(){
-        [].forEach.call(chipsEl.children, function(x){ x.setAttribute('aria-pressed','false'); });
-        b.setAttribute('aria-pressed','true');
-        filter(c[1]);
-      };
-      chipsEl.appendChild(b);
-    });
+  /* prices */
+  function paintPrices(){
+    var els = document.querySelectorAll('[data-price]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = money(parseInt(els[i].getAttribute('data-price'), 10));
   }
 
-  function filter(cat){
-    [].forEach.call(gridEl.children, function(card){
-      var show = cat === 'all' || card.dataset.cat === cat;
-      card.style.display = show ? '' : 'none';
-    });
-    measure(); render();
-  }
-
-  function renderGrid(){
-    gridEl.innerHTML = '';
-    P.forEach(function(p, idx){
-      var card = document.createElement('article');
-      card.className = 'card d';
-      card.dataset.cat = p.cat;
-      card.dataset.id = p.id;
-      card.dataset.d = '-260';
-      card.dataset.p = '1';
-      var backSrc = CDN + p.img + '-2.jpg';
-      card.innerHTML =
-        '<div class="ph">' +
-          (p.back ? '<button class="flip" type="button" aria-label="خلف"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>' : '') +
-          '<img class="front" src="' + CDN + p.img + '-1.jpg" alt="' + p.ar + '" loading="' + (idx < 4 ? 'eager' : 'lazy') + '" decoding="async">' +
-          (p.back ? '<img class="back" src="' + backSrc + '" alt="" loading="lazy" decoding="async">' : '') +
-          '<div class="lens"><img alt=""></div>' +
-        '</div>' +
-        '<div class="meta"><div class="nm">' + (lang === 'ar' ? p.ar : p.en) + '</div><div class="pr"><b>' + money(p.price) + '</b></div></div>';
-
-      var flipBtn = card.querySelector('.flip');
-      if (flipBtn) flipBtn.onclick = function(e){
-        e.stopPropagation();
-        var on = !card.classList.contains('flipped');
-        card.classList.toggle('flipped', on);
-        var f = card.querySelector('img.front'), bk = card.querySelector('img.back');
-        f.style.opacity = on ? '0' : '1';
-        if (bk) bk.style.opacity = on ? '1' : '0';
-        var ph = card.querySelector('.ph');
-        setLensSrc(ph.querySelector('.lens'), on ? backSrc : CDN + p.img + '-1.jpg');
-      };
-      card.onclick = function(){ openProduct(p); };
-      attachLens(card.querySelector('.ph'), card.querySelector('.lens'), CDN + p.img + '-1.jpg', 2.1);
-      gridEl.appendChild(card);
+  /* rail */
+  var rail = document.getElementById('rail');
+  function renderRail(){
+    rail.innerHTML = '';
+    RAIL.forEach(function(k){
+      var p = P[k];
+      var d = document.createElement('article');
+      d.className = 'r';
+      d.innerHTML = '<div class="lensbox"><img class="ph" src="' + src(p,1) + '" alt="" loading="lazy"><div class="lens"><img alt=""></div></div>' +
+                    '<div class="n">' + nm(p) + '</div><div class="p">' + money(p.price) + '</div>';
+      var box = d.querySelector('.lensbox');
+      attachLens(box, box.querySelector('.lens'), src(p,1), 2.0);
+      d.onclick = function(){ openProduct(k); };
+      rail.appendChild(d);
     });
   }
 
   /* ---------- lens ---------- */
-  function setLensSrc(lens, src){ var im = lens.querySelector('img'); if (im && src) im.src = src; }
-
-  function attachLens(host, lens, src, zoom){
-    setLensSrc(lens, src);
+  function setLensSrc(lens, s){ var im = lens.querySelector('img'); if (im && s) im.src = s; }
+  function attachLens(host, lens, s, zoom){
+    setLensSrc(lens, s);
+    if (host.dataset.lensBound) return;
+    host.dataset.lensBound = '1';
     function move(e){
       var r = host.getBoundingClientRect();
       var pt = e.touches ? e.touches[0] : e;
       var x = pt.clientX - r.left, y = pt.clientY - r.top;
       var lw = lens.offsetWidth, lh = lens.offsetHeight;
-      var im = lens.querySelector('img');
-      if (!im) return;
-      lens.style.left = (x - lw / 2) + 'px';
-      lens.style.top = (y - lh / 2) + 'px';
+      var im = lens.querySelector('img'); if (!im) return;
+      lens.style.left = (x - lw/2) + 'px';
+      lens.style.top = (y - lh/2) + 'px';
       im.style.width = r.width + 'px';
       im.style.height = r.height + 'px';
       im.style.transform = 'scale(' + zoom + ') translate(' + (-x).toFixed(1) + 'px,' + (-y).toFixed(1) + 'px)';
@@ -318,30 +343,50 @@
     host.addEventListener('touchstart', function(e){ move(e); }, { passive:true });
     host.addEventListener('touchmove', function(e){ move(e); }, { passive:true });
     host.addEventListener('touchend', out);
+    host.addEventListener('click', function(e){
+      if (e.target.closest('.turn')) return;
+      var k = host.dataset.key; if (k) openProduct(k);
+    });
   }
 
-  /* ---------- product view ---------- */
+  /* ---------- turn on the page ---------- */
+  function wireTurns(){
+    var btns = document.querySelectorAll('.turn');
+    for (var i = 0; i < btns.length; i++){
+      (function(btn){
+        btn.onclick = function(e){
+          e.stopPropagation();
+          var box = btn.closest('.lensbox');
+          var f = box.querySelector('.ph'), b = box.querySelector('.phb');
+          if (!b) return;
+          var on = b.style.display === 'none';
+          b.style.display = on ? 'block' : 'none';
+          f.style.display = on ? 'none' : 'block';
+          setLensSrc(box.querySelector('.lens'), on ? b.src : f.src);
+        };
+      })(btns[i]);
+    }
+  }
+
+  /* ---------- product sheet ---------- */
   var sheet = document.getElementById('sheet'), pv = document.getElementById('pv');
-  var cur = null, curSize = 'L', curColor = 0;
+  var curKey = null, curSize = 'L', curColor = 0;
 
   function setPvFlip(on){
     pv.classList.toggle('flipped', on);
-    var f = document.getElementById('pvFront'), b = document.getElementById('pvBack');
-    f.style.opacity = on ? '0' : '1';
-    b.style.opacity = on ? '1' : '0';
-    if (cur) setLensSrc(document.getElementById('pvLens'), CDN + cur.img + (on ? '-2' : '-1') + '.jpg');
+    document.getElementById('pvFront').style.opacity = on ? '0' : '1';
+    document.getElementById('pvBack').style.opacity = on ? '1' : '0';
+    if (curKey) setLensSrc(document.getElementById('pvLens'), src(P[curKey], on ? 2 : 1));
   }
 
-  function openProduct(p){
-    cur = p; curSize = 'L'; curColor = 0;
-    document.getElementById('pvFront').src = CDN + p.img + '-1.jpg';
-    var hasBack = p.back;
-    document.getElementById('pvBack').src = hasBack ? CDN + p.img + '-2.jpg' : CDN + p.img + '-1.jpg';
-    pv.classList.remove('flipped');
+  function openProduct(key){
+    var p = P[key]; if (!p) return;
+    curKey = key; curSize = 'L'; curColor = 0;
+    document.getElementById('pvFront').src = src(p,1);
+    document.getElementById('pvBack').src = src(p, p.back ? 2 : 1);
     setPvFlip(false);
-    document.getElementById('turnHint').style.display = hasBack ? '' : 'none';
-    document.getElementById('turnHint').textContent = t('hint');
-    document.getElementById('pName').textContent = lang === 'ar' ? p.ar : p.en;
+    document.getElementById('turnHint').textContent = p.back ? t('hint') : '';
+    document.getElementById('pName').textContent = nm(p);
     document.getElementById('pPrice').textContent = money(p.price);
     document.getElementById('pPriceNote').textContent = t('note');
     document.getElementById('lbSize').textContent = t('size');
@@ -362,31 +407,27 @@
       b.onclick = function(){ curColor = i; [].forEach.call(cols.children, function(x){ x.setAttribute('aria-pressed','false'); }); b.setAttribute('aria-pressed','true'); };
       cols.appendChild(b);
     });
-
-    attachLens(pv, document.getElementById('pvLens'), CDN + p.img + '-1.jpg', 2.6);
+    attachLens(pv, document.getElementById('pvLens'), src(p,1), 2.5);
     updateWa();
-    sheet.classList.add('on');
-    sheet.setAttribute('aria-hidden','false');
+    sheet.classList.add('on'); sheet.setAttribute('aria-hidden','false');
     document.body.classList.add('lock');
     if (lenis) lenis.stop();
   }
 
   function updateWa(){
-    var p = cur; if (!p) return;
-    var txt = 'أوردر B!G\n' + p.ar + '\nالمقاس: ' + curSize + '\nاللون: ' + p.colors[curColor] + '\nالسعر: ' + p.price + ' ج.م\n' + location.href;
+    var p = P[curKey]; if (!p) return;
+    var txt = 'أوردر B!G\n' + p.ar + '\nالمقاس: ' + curSize + '\nالسعر: ' + p.price + ' ج.م\n' + location.href;
     document.getElementById('wa').href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(txt);
   }
 
   function closeProduct(){
-    sheet.classList.remove('on');
-    sheet.setAttribute('aria-hidden','true');
+    sheet.classList.remove('on'); sheet.setAttribute('aria-hidden','true');
     document.body.classList.remove('lock');
     if (lenis) lenis.start();
   }
   document.getElementById('close').onclick = closeProduct;
   document.getElementById('veil').onclick = closeProduct;
 
-  /* drag to turn */
   (function(){
     var sx = 0, dx = 0, on = false;
     pv.addEventListener('touchstart', function(e){ on = true; sx = e.touches[0].clientX; }, { passive:true });
@@ -404,42 +445,44 @@
       var v = els[i].getAttribute('data-' + lang);
       if (v) els[i].innerHTML = v;
     }
+    paintPrices(); renderRail();
   }
-
   document.getElementById('lang').onclick = function(){
     lang = lang === 'ar' ? 'en' : 'ar';
     this.textContent = lang === 'ar' ? 'EN' : 'ع';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.body.dataset.lang = lang;
-    applyLang();
-    renderChips(); renderGrid(); measure(); render();
-    if (cur) { var wasOpen = sheet.classList.contains('on'); if (wasOpen) { sheet.classList.remove('on'); setTimeout(function(){ openProduct(cur); }, 10); } }
+    applyLang(); measure(); render();
   };
 
-  /* ---------- smooth scroll + depth ---------- */
+  /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({ duration: 1.05, smoothWheel: true });
-    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+    (function raf(tt){ lenis.raf(tt); requestAnimationFrame(raf); })(0);
   }
 
-  var prog = document.getElementById('prog');
-  var docH = 1;
-  function measure(){ docH = Math.max(1, document.body.scrollHeight - window.innerHeight); }
+  /* ---------- scroll engine ---------- */
+  var prog = document.getElementById('prog'), docH = 1, els = [];
+  function measure(){ docH = Math.max(1, document.body.scrollHeight - window.innerHeight); els = [].slice.call(document.querySelectorAll('.m')); }
   function render(){
     var vh = window.innerHeight;
     var y = window.scrollY || window.pageYOffset || 0;
     prog.style.width = Math.min(100, (y / docH) * 100).toFixed(2) + '%';
-    var els = document.querySelectorAll('.d');
     for (var i = 0; i < els.length; i++){
       var el = els[i], r = el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
+      if (!r.width && !r.height) continue;
       var c = (r.top + r.height / 2 - vh / 2) / vh;
-      var d = parseFloat(el.dataset.d || '-260'), pa = parseFloat(el.dataset.p || '1');
-      var z = d * (1 - Math.min(1, Math.abs(c)) * 0.55) + c * 80 * pa;
-      el.style.transform = 'translate3d(0,0,' + z.toFixed(1) + 'px)';
-      el.style.opacity = (1 - Math.min(1, Math.max(0, (Math.abs(c) - 0.62) / 0.38)) * 0.8).toFixed(3);
+      var cc = Math.max(-1.6, Math.min(1.6, c));
+      var yf = parseFloat(el.dataset.y || '0');
+      var sf = parseFloat(el.dataset.s || '0');
+      var xf = parseFloat(el.dataset.x || '0');
+      var zf = parseFloat(el.dataset.z || '0');
+      var ty = cc * yf * 120;
+      var sc = 1 + sf * (1 - Math.min(1, Math.abs(cc)));
+      var tx = cc * xf * 160;
+      var tz = zf * (1 - Math.min(1, Math.abs(cc)) * .5);
+      el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,' + tz.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
     }
   }
   var tick = false;
@@ -449,16 +492,19 @@
   }, { passive:true });
   window.addEventListener('resize', function(){ measure(); render(); });
 
-  renderChips(); renderGrid(); measure(); render();
-  window.__jump = function(f){ window.scrollTo(0, docH * f); render(); return { y: window.scrollY, docH: docH }; };
-  window.__open = function(id){ var p = P.filter(function(x){ return x.id === id; })[0]; if (p) openProduct(p); return !!p; };
+  /* ---------- init ---------- */
+  paintPrices();
+  renderRail();
+  wireTurns();
+  [].forEach.call(document.querySelectorAll('.lensbox[data-key]'), function(box){
+    var k = box.dataset.key; if (!P[k]) return;
+    attachLens(box, box.querySelector('.lens'), src(P[k],1), 2.3);
+  });
+  measure(); render();
 
-  var hud = document.getElementById('hud'), fr = 0, t0 = performance.now();
-  (function loop(){
-    fr++; var now = performance.now();
-    if (now - t0 > 1000){ hud.textContent = Math.round(fr * 1000 / (now - t0)) + ' fps'; fr = 0; t0 = now; }
-    requestAnimationFrame(loop);
-  })();
+  window.__jump = function(f){ window.scrollTo(0, docH * f); render(); return { y: window.scrollY, docH: docH }; };
+  window.__open = function(k){ openProduct(k); return !!P[k]; };
+  window.__turn = function(sel){ var b = document.querySelectorAll('.turn')[sel || 0]; if (b) b.click(); return !!b; };
 })();
 </script>
 </body>
