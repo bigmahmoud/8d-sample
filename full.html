@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B!G — صفحة في العمق</title>
+<style>
+  :root{ --ink:#0b0b0c; --paper:#fff; --muted:#55555c; --line:#e9e9ec; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,sans-serif; }
+
+  .bar{ position:fixed; inset-inline:0; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; background:rgba(255,255,255,.84); backdrop-filter:blur(14px) saturate(1.25);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25); border-bottom:1px solid var(--line); }
+  .bar b{ font-size:15px; } .bar span{ font-size:12px; color:#7d7d84; }
+
+  .prog{ position:fixed; top:0; inset-inline-start:0; height:2px; background:var(--ink); z-index:41; width:0; }
+
+  section{ position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:96px 22px 72px; overflow:hidden; perspective:1000px; perspective-origin:50% 50%; }
+  .z{ transform-style:preserve-3d; will-change:transform,opacity; }
+
+  .ghost{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(90px,36vw,260px); font-weight:900; letter-spacing:-.04em; color:#f1f1f4;
+    pointer-events:none; user-select:none; }
+
+  .kicker{ font-size:12px; letter-spacing:.14em; color:#8b8b92; margin:0 0 12px; }
+  h1{ margin:0; font-size:clamp(34px,11vw,58px); line-height:1.02; letter-spacing:-.03em; font-weight:900; }
+  h2{ margin:0 0 12px; font-size:clamp(28px,9vw,44px); line-height:1.05; letter-spacing:-.03em; font-weight:900; }
+  p.body{ margin:0; font-size:14px; line-height:1.75; color:var(--muted); max-width:32ch; }
+
+  .shot{ position:relative; margin:0 auto; width:min(84vw,380px); }
+  .shot img{ display:block; width:100%; height:auto; }
+  .shot .shadow{ position:absolute; left:14%; right:14%; bottom:2%; height:26px; border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.20), rgba(0,0,0,0) 72%); }
+  .cap{ margin-top:16px; text-align:center; }
+  .cap b{ display:block; font-size:18px; letter-spacing:-.01em; }
+  .cap i{ display:block; font-style:normal; font-size:12px; color:#8b8b92; margin-top:6px; }
+
+  .btn{ display:inline-flex; align-items:center; gap:10px; padding:15px 26px; border-radius:999px; margin-top:22px;
+    background:var(--ink); color:#fff; text-decoration:none; font-size:15px; font-weight:700; width:max-content;
+    box-shadow:0 16px 34px -14px rgba(0,0,0,.55); }
+  .btn small{ font-weight:500; opacity:.72; font-size:12px; }
+
+  .hud{ position:fixed; inset-inline:0; bottom:0; z-index:40; display:flex; justify-content:space-between;
+    padding:10px 18px; font-size:11px; color:#9a9aa0; background:rgba(255,255,255,.72); }
+  .rule{ height:1px; background:var(--line); margin:0 22px; }
+  @media (prefers-reduced-motion: reduce){ .z{ transform:none !important; opacity:1 !important; } }
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="bar"><b>B!G — 8D</b><span>الصفحة كلها في العمق</span></div>
+
+<section id="s1">
+  <div class="ghost z" data-depth="-620" data-parallax="0.5">أوفرسايز</div>
+  <div class="z" data-depth="-260" data-parallax="0.9">
+    <p class="kicker">مجموعة ٢٠٢٧</p>
+    <h1>الصفحة كلها<br>بتتحرك في العمق.</h1>
+    <p class="body">الكاميرا بتمشي مع السكرول، والكلمة والخلفية في مستويات مختلفة، وكل قسم بيطلع من بُعد.</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="shot z" data-depth="-520" data-parallax="1.15">
+    <div class="shadow"></div>
+    <img src="front.webp" alt="هودي B!G">
+  </div>
+  <div class="cap z" data-depth="-120" data-parallax="0.75">
+    <b>هودي أوفرسايز</b>
+    <i>قطن ٤٠٠ جرام · مقاسات M–XXL</i>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="s3">
+  <div class="z" data-depth="-300" data-parallax="0.95">
+    <h2>القماش<br>يتحس.</h2>
+    <p class="body">قطن تقيل ٤٠٠ جرام، قصة واسعة، والتطريز على الصدر مش طبعة. الصورة بتقرب لوحدها وانت بتنزل، والكلام بيسبقها في العمق.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="shot z" data-depth="-520" data-parallax="1.15">
+    <div class="shadow"></div>
+    <img src="back.webp" alt="ظهر الهودي">
+  </div>
+  <div class="cap z" data-depth="-120" data-parallax="0.75">
+    <b>الظهر</b>
+    <i>نفس القطعة · تفاصيل من ورا</i>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="s5">
+  <div class="z" data-depth="-320" data-parallax="0.9">
+    <h2>اطلبها<br>على واتساب.</h2>
+    <a class="btn" href="https://wa.me/201555272649">كلّمنا على واتساب <small>01555272649</small></a>
+  </div>
+</section>
+
+<div class="hud"><span>عينة تجربة — B!G</span><span id="fp">—</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+
+  var els = [].slice.call(document.querySelectorAll('.z'));
+  var prog = document.getElementById('prog');
+  var docH = 1;
+
+  function measure(){ docH = Math.max(1, document.body.scrollHeight - window.innerHeight); }
+
+  function render(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight;
+    prog.style.width = Math.min(100, (y / docH) * 100).toFixed(2) + '%';
+
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var r = el.getBoundingClientRect();
+      // -1 when the element is a screen below, 0 when centred, +1 when a screen above
+      var c = (r.top + r.height / 2 - vh / 2) / vh;
+      var depth = parseFloat(el.dataset.depth || '-300');
+      var par = parseFloat(el.dataset.parallax || '1');
+      // the further back it sits, the less it travels: that is the depth cue
+      var z = depth * (1 - Math.min(1, Math.abs(c)) * 0.55) + c * 90 * par;
+      el.style.transform = 'translate3d(0,0,' + z.toFixed(1) + 'px)';
+      el.style.opacity = (1 - Math.min(1, Math.max(0, (Math.abs(c) - 0.55) / 0.45)) * 0.85).toFixed(3);
+    }
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ render(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function(){ measure(); render(); });
+  measure(); render();
+  window.__jump = function(f){ window.scrollTo(0, docH * f); render(); return { y: window.scrollY, docH: docH }; };
+
+  var fp = document.getElementById('fp'), frames = 0, t0 = performance.now();
+  (function tick(){
+    frames++;
+    var t = performance.now();
+    if (t - t0 > 1000) { fp.textContent = Math.round(frames * 1000 / (t - t0)) + ' إطار/ث'; frames = 0; t0 = t; }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
