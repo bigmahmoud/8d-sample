@@ -518,6 +518,12 @@
     var h = location.hash || '';
     var m = /demo=([a-z]+)/.exec(h), sc = /scroll=([0-9.]+)/.exec(h);
     if (sc) setTimeout(function(){ window.scrollTo(0, docH * parseFloat(sc[1])); render(); }, 500);
+    var pl = /place=([^,&]+),([0-9.]+),([0-9.]+)/.exec(h);
+    if (pl) setTimeout(function(){
+      var host = document.querySelector(decodeURIComponent(pl[1]));
+      var l = host && host.querySelector('.lens');
+      if (l && l.__place){ var r = host.getBoundingClientRect(); l.__place(r.width*parseFloat(pl[2]), r.height*parseFloat(pl[3])); }
+    }, 1000);
     if (m && P[m[1]]) setTimeout(function(){
       openProduct(m[1]);
       setTimeout(function(){
