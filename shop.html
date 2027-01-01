@@ -335,14 +335,20 @@
       var ph = host.querySelector('.ph') || host.querySelector('.front') || host.querySelector('img');
       var ir = ph ? ph.getBoundingClientRect() : r;
       var ox = ir.left - r.left, oy = ir.top - r.top;
-      // the lens is a window onto an enlarged copy of the same photo:
-      // the point under the lens centre must land in the middle of the window
-      var w = ir.width * zoom, h = ir.height * zoom;
+      // the lens is a window onto the same photo as a CSS background: percentage
+      // positioning resolves against the element's own box, so it cannot drift
+      // when the container's rect disagrees (e.g. inside the transformed sheet)
+      var fx = ir.width ? (x - ox) / ir.width : 0.5;
+      var fy = ir.height ? (y - oy) / ir.height : 0.5;
       lens.style.left = (x - lw/2) + 'px';
       lens.style.top = (y - lh/2) + 'px';
-      im.style.cssText = 'position:absolute;width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;' +
-        'left:' + ((lw/2 - (x - ox)) * zoom).toFixed(1) + 'px;top:' + ((lh/2 - (y - oy)) * zoom).toFixed(1) + 'px;' +
-        'max-width:none;max-height:none;object-fit:fill;transform:none';
+      if (im && im.src){
+        lens.style.backgroundImage = 'url("' + im.src + '")';
+        lens.style.backgroundSize = (zoom * 100).toFixed(1) + '% ' + (zoom * 100).toFixed(1) + '%';
+        lens.style.backgroundPosition = (fx * 100).toFixed(2) + '% ' + (fy * 100).toFixed(2) + '%';
+        lens.style.backgroundRepeat = 'no-repeat';
+        im.style.display = 'none';
+      }
       lens.style.opacity = '1';
       lens.style.transform = 'scale(1)';
       host.classList.add('lens-on');
