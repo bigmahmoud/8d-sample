@@ -135,9 +135,9 @@
     void main(){
       float a = uTurn * 3.14159265;
       float c = cos(a);
-      float sx = max(abs(c), 0.05);
+      float sx = max(abs(c), 0.18);
       float x = 0.5 + (v.x - 0.5) / sx;
-      float bow = 0.05 * (1.0 - sx) * sin((v.x - 0.5) * 3.14159);
+      float bow = 0.035 * (1.0 - sx) * sin((v.x - 0.5) * 3.14159);
       vec2 uv = vec2(x, v.y + bow);
       float inside = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
       vec4 s;
@@ -233,7 +233,7 @@
     resize();
     // gentle life when nobody is touching it
     if(!dragging && now - idleAt > 1800){
-      target = 0.5 - 0.5 * Math.cos((now - t0) / 4200);
+      target = 0.16 - 0.16 * Math.cos((now - t0) / 3600);
     }
     turn += (target - turn) * 0.075;
     gl.uniform1f(uTurn, turn);
